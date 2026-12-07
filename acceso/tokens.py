@@ -26,7 +26,7 @@ from dataclasses import dataclass
 from datetime import datetime, timedelta
 from zoneinfo import ZoneInfo
 
-from entorno import en_azure
+from entorno import en_produccion
 
 PREFIJO = "SCH"
 LARGO_ID = 4
@@ -42,11 +42,11 @@ def zona_horaria() -> ZoneInfo:
 
 
 def acceso_abierto() -> bool:
-    """Modo sin código, SOLO para desarrollo local. En Azure se ignora siempre."""
+    """Modo sin código, SOLO para desarrollo local. En Render/Azure se ignora siempre."""
     if os.environ.get("SCHEDORA_ACCESO_ABIERTO", "").strip() != "1":
         return False
-    if en_azure():
-        logging.getLogger(__name__).warning("SCHEDORA_ACCESO_ABIERTO se ignora en Azure; quítalo de la configuración.")
+    if en_produccion():
+        logging.getLogger(__name__).warning("SCHEDORA_ACCESO_ABIERTO se ignora en producción (Render/Azure); quítalo de la configuración.")
         return False
     return True
 

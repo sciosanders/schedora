@@ -1,7 +1,7 @@
 """Punto de entrada de Schedora.
 
 Local:   SCHEDORA_ACCESO_ABIERTO=1 python app.py     (sin código de acceso, solo desarrollo)
-Azure:   python app.py                                (requiere SCHEDORA_SECRET; ver docs/despliegue.md)
+Render:  python app.py                                (requiere SCHEDORA_SECRET; ver docs/despliegue.md)
 """
 import logging
 import os
