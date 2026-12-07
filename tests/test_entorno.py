@@ -55,15 +55,14 @@ def test_acceso_abierto_funciona_en_local(monkeypatch):
     assert acceso_abierto()
 
 
-def test_acceso_abierto_se_ignora_en_render(monkeypatch):
+def test_acceso_abierto_funciona_en_render(monkeypatch):
     _limpio(monkeypatch)
     monkeypatch.setenv("SCHEDORA_ACCESO_ABIERTO", "1")
     monkeypatch.setenv("RENDER", "true")
-    assert not acceso_abierto()
+    assert acceso_abierto()
 
 
-def test_acceso_abierto_se_ignora_en_azure(monkeypatch):
+def test_sin_variable_el_acceso_sigue_cerrado_en_render(monkeypatch):
     _limpio(monkeypatch)
-    monkeypatch.setenv("SCHEDORA_ACCESO_ABIERTO", "1")
-    monkeypatch.setenv("WEBSITE_SITE_NAME", "schedora")
+    monkeypatch.setenv("RENDER", "true")
     assert not acceso_abierto()

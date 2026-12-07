@@ -12,8 +12,9 @@
 1. Sube el repositorio a GitHub (el `.gitignore` ya excluye `.env` y `accesos.csv`).
 2. En Render: **New → Blueprint**, elige el repositorio. Render lee `render.yaml` y crea el servicio `schedora`.
    (Alternativa manual: New → Web Service, Runtime Python, Build `pip install -r requirements.txt`, Start `python app.py`.)
-3. Cuando lo pida, pega `SCHEDORA_SECRET` (≥16 caracteres, aleatorio; nunca en GitHub). Genera uno con:
-   `python -c "import secrets; print(secrets.token_urlsafe(32))"`. `SCHEDORA_REVOCADOS` puede ir vacío.
+3. Uso personal: el blueprint ya trae `SCHEDORA_ACCESO_ABIERTO=1` (sin código de acceso). Ojo: cualquiera que conozca la
+   URL podrá usar la app. Para exigir códigos, quita esa variable y define `SCHEDORA_SECRET` (≥16 caracteres, aleatorio;
+   nunca en GitHub; genera uno con `python -c "import secrets; print(secrets.token_urlsafe(32))"`).
 4. Cada push a la rama conectada despliega solo (`autoDeploy`). Las pruebas siguen corriendo en GitHub Actions (`ci.yml`);
    si quieres que Render espere a que pasen, activa *Auto-Deploy → After CI Checks Pass* en el servicio.
 5. Ver errores: pestaña **Logs** del servicio.

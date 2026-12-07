@@ -30,7 +30,7 @@ Sin `SCHEDORA_SECRET` la app **no deja entrar a nadie** (solo `SCHEDORA_ACCESO_A
 ## Despliegue en Render
 Guía completa en `docs/despliegue.md`. Resumen:
 1. Sube el repo a GitHub y en Render crea un **Blueprint** apuntando a él (usa `render.yaml`).
-2. Pega `SCHEDORA_SECRET` cuando Render lo pida.
+2. Uso personal: viene con `SCHEDORA_ACCESO_ABIERTO=1` (sin código). Para exigir códigos, quítala y define `SCHEDORA_SECRET`.
 3. Cada push a la rama conectada despliega. Las pruebas corren aparte en `ci.yml`.
 4. Revocar un acceso: agrega su ID a `SCHEDORA_REVOCADOS` en *Environment* (Render redespliega).
 
@@ -41,7 +41,7 @@ Guía completa en `docs/despliegue.md`. Resumen:
 | `SCHEDORA_REVOCADOS` | IDs de acceso desactivados, separados por coma. |
 | `SCHEDORA_TZ` | Zona horaria del vencimiento (America/Hermosillo). |
 | `SCHEDORA_MAX_SIMULTANEAS` / `SCHEDORA_MAX_SEGUNDOS` | Generaciones simultáneas (2) y tope de búsqueda en segundos (60). |
-| `SCHEDORA_ACCESO_ABIERTO` | Solo local. En Render se ignora. |
+| `SCHEDORA_ACCESO_ABIERTO` | `1` = sin código de acceso (uso personal). En línea, cualquiera con la URL entra. |
 | `PORT` | Lo inyecta Render (10000 por defecto); no hace falta definirlo. |
 | `PYTHON_VERSION` | Versión de Python en Render (3.12.8). |
 | `GRADIO_ANALYTICS_ENABLED` | `False`. |

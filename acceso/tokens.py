@@ -42,12 +42,15 @@ def zona_horaria() -> ZoneInfo:
 
 
 def acceso_abierto() -> bool:
-    """Modo sin código, SOLO para desarrollo local. En Render/Azure se ignora siempre."""
+    """Modo sin código de acceso (SCHEDORA_ACCESO_ABIERTO=1).
+
+    Pensado para uso personal o local. En Render/Azure también se respeta, pero cualquiera que
+    conozca la URL podrá usar la app: se deja una advertencia en el log.
+    """
     if os.environ.get("SCHEDORA_ACCESO_ABIERTO", "").strip() != "1":
         return False
     if en_produccion():
-        logging.getLogger(__name__).warning("SCHEDORA_ACCESO_ABIERTO se ignora en producción (Render/Azure); quítalo de la configuración.")
-        return False
+        logging.getLogger(__name__).warning("Acceso abierto activo en producción: cualquiera con la URL puede usar la app.")
     return True
 
 

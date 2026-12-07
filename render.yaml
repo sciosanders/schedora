@@ -11,10 +11,8 @@ services:
     envVars:
       - key: PYTHON_VERSION
         value: "3.12.8"
-      - key: SCHEDORA_SECRET
-        sync: false       # lo pegas tú en el dashboard (≥16 caracteres, aleatorio)
-      - key: SCHEDORA_REVOCADOS
-        sync: false
+      - key: SCHEDORA_ACCESO_ABIERTO
+        value: "1"        # uso personal: sin código de acceso. Quítala (o pon 0) para volver a exigir códigos
       - key: SCHEDORA_TZ
         value: America/Hermosillo
       - key: SCHEDORA_MAX_SIMULTANEAS
